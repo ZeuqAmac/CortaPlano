@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cortaplano-v1';
+const CACHE_NAME = 'cortaplano-v2';
 
 const ASSETS = [
   './index.html',
@@ -41,13 +41,28 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch: cache-first para recursos locales, network-first para externos
+// Fetch:
+//  - HTML local: network-first (para que las actualizaciones lleguen al instalar nuevas versiones)
+//  - Resto de recursos locales: cache-first
+//  - Externos (fuentes, CDN): network-first con respaldo en caché
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   const isLocal = url.origin === self.location.origin;
+  const isHTML = event.request.mode === 'navigate' ||
+                 url.pathname.endsWith('/index.html') ||
+                 url.pathname.endsWith('/');
 
-  if (isLocal) {
-    // Cache-first para archivos locales
+  if (isLocal && isHTML) {
+    event.respondWith(
+      fetch(event.request).then(response => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+        }
+        return response;
+      }).catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
+    );
+  } else if (isLocal) {
     event.respondWith(
       caches.match(event.request).then(cached => {
         if (cached) return cached;
@@ -61,7 +76,6 @@ self.addEventListener('fetch', event => {
       })
     );
   } else {
-    // Network-first para recursos externos (fuentes, CDN)
     event.respondWith(
       fetch(event.request).catch(() => caches.match(event.request))
     );
