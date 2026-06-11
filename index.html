@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CortaPlano — Optimizador de Cortes</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#b8860b">
+<meta name="theme-color" content="#2563eb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CortaPlano">
@@ -16,17 +16,17 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap');
 
   :root {
-    --bg: #f4f3ef;
+    --bg: #f4f7fc;
     --surface: #ffffff;
-    --surface2: #f0ede8;
-    --border: #ddd9d0;
-    --accent: #b8860b;
-    --accent2: #0e7c6a;
-    --danger: #c0392b;
-    --text: #1e1c18;
-    --muted: #7a7468;
-    --wood: #c8954a;
-    --cut: #c0392b;
+    --surface2: #eef2f9;
+    --border: #dbe3f0;
+    --accent: #2563eb;
+    --accent2: #0284c7;
+    --danger: #dc2626;
+    --text: #17202e;
+    --muted: #66748c;
+    --wood: #edf2f9;
+    --cut: #dc2626;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,9 +57,9 @@
   .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .ai-badge {
-    background: #e8f5f2;
-    border: 1px solid #0e7c6a;
-    color: #0e7c6a;
+    background: #e7f0ff;
+    border: 1px solid #2563eb;
+    color: #2563eb;
     font-size: 10px;
     padding: 4px 8px;
     border-radius: 20px;
@@ -178,12 +178,12 @@
     font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
     cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 8px;
   }
-  .btn-accent { background: var(--accent); color: #fff; }
-  .btn-accent:hover { background: #9a6e08; transform: translateY(-1px); }
+  .btn-accent { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,.25); }
+  .btn-accent:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); transform: translateY(-1px); }
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 8px; }
   .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
-  .btn-ai { background: #e8f5f2; border: 1px solid var(--accent2); color: var(--accent2); margin-top: 8px; }
-  .btn-ai:hover { background: #d0ede8; }
+  .btn-ai { background: #e7f3fb; border: 1px solid var(--accent2); color: var(--accent2); margin-top: 8px; }
+  .btn-ai:hover { background: #d4eafa; }
   .btn-save { background: transparent; border: 1px solid var(--accent); color: var(--accent); margin-top: 8px; }
   .btn-save:hover { background: var(--accent); color: #fff; }
 
@@ -292,7 +292,7 @@
 <header>
   <div>
     <div class="logo">Corta<span>Plano</span></div>
-    <div class="sub">optimizador de cortes v4.0</div>
+    <div class="sub">optimizador de cortes v4.1</div>
   </div>
   <div class="header-actions">
     <button class="icon-btn" onclick="triggerImport()">↑ Importar JSON</button>
@@ -428,10 +428,10 @@
     </div>
 
     <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#f5e6c8;border:1px solid #b07838;"></div>Tablero</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#edf2f9;border:1px solid #8fa3bd;"></div>Tablero</div>
       <div class="legend-item"><div class="legend-dot" style="background:#4a9eff;"></div>Piezas</div>
-      <div class="legend-item"><div class="legend-dot" style="background:repeating-linear-gradient(45deg,#e8e0d0,#e8e0d0 2px,#d5ccb8 2px,#d5ccb8 4px);border:1px solid #ccc5b0;"></div>Sobrante aprovechable</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#c0392b;"></div>Kerf / cortes</div>
+      <div class="legend-item"><div class="legend-dot" style="background:repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 2px,#cbd5e1 2px,#cbd5e1 4px);border:1px solid #b6c2d4;"></div>Sobrante aprovechable</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#dc2626;"></div>Kerf / cortes</div>
     </div>
 
     <div class="status-bar" id="statusBar"><span>◈ Listo</span></div>
@@ -828,23 +828,23 @@ function renderResult(){
     const wrapper=document.createElement('div');
     wrapper.style.cssText='display:flex;flex-direction:column;align-items:center;gap:8px;';
     const title=document.createElement('div');
-    title.style.cssText='font-family:"DM Mono",monospace;font-size:11px;color:#7a7468;letter-spacing:1px;';
+    title.style.cssText='font-family:"DM Mono",monospace;font-size:11px;color:#66748c;letter-spacing:1px;';
     title.textContent=`HOJA ${si+1} de ${result.sheets.length} — ${sheet.placed.length} PIEZAS`;
     wrapper.appendChild(title);
     const canvas=document.createElement('canvas');
     wrapper.appendChild(canvas);
     drawSheet(canvas,sheet,boardW,boardH,SCALE,kerf);
     const statsDiv=document.createElement('div');
-    statsDiv.style.cssText='font-family:"DM Mono",monospace;font-size:11px;color:#7a7468;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:90vw;';
+    statsDiv.style.cssText='font-family:"DM Mono",monospace;font-size:11px;color:#66748c;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:90vw;';
     const sheetUsed=sheet.placed.reduce((s,p)=>s+p.w*p.h,0);
     const sheetEff=(sheetUsed/boardArea*100).toFixed(1);
     let offTxt='';
     if(sheet.offcuts.length){
-      offTxt=`<span>Sobrantes: <strong style="color:#0e7c6a">${sheet.offcuts.map(o=>`${fromMM(o.w)}×${fromMM(o.h)}`).join(', ')} ${unit}</strong></span>`;
+      offTxt=`<span>Sobrantes: <strong style="color:#0284c7">${sheet.offcuts.map(o=>`${fromMM(o.w)}×${fromMM(o.h)}`).join(', ')} ${unit}</strong></span>`;
       const big=sheet.offcuts[0];
       if(!biggestOffcut || big.w*big.h > biggestOffcut.w*biggestOffcut.h) biggestOffcut=big;
     }
-    statsDiv.innerHTML=`<span>Uso: <strong style="color:#b8860b">${sheetEff}%</strong></span><span>Desperdicio: <strong style="color:#c0392b">${(100-sheetEff).toFixed(1)}%</strong></span>${offTxt}`;
+    statsDiv.innerHTML=`<span>Uso: <strong style="color:#2563eb">${sheetEff}%</strong></span><span>Desperdicio: <strong style="color:#dc2626">${(100-sheetEff).toFixed(1)}%</strong></span>${offTxt}`;
     wrapper.appendChild(statsDiv);
     container.appendChild(wrapper);
   });
@@ -863,15 +863,15 @@ function drawSheet(canvas,sheet,boardW,boardH,SCALE,kerf){
   canvas.height=Math.round(cssH*dpr);
   canvas.style.width=cssW+'px';
   canvas.style.height=cssH+'px';
-  canvas.style.cssText+=';max-width:none;border:1px solid #ddd9d0;border-radius:4px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);';
+  canvas.style.cssText+=';max-width:none;border:1px solid #dbe3f0;border-radius:6px;background:#fff;box-shadow:0 2px 10px rgba(37,99,235,.08);';
   const ctx=canvas.getContext('2d');
   ctx.setTransform(dpr,0,0,dpr,0,0);
 
-  // Fondo del tablero con veta sutil
-  ctx.fillStyle='#f5e6c8';
+  // Fondo del tablero con textura sutil
+  ctx.fillStyle='#edf2f9';
   ctx.fillRect(offX,offY,cW,cH);
   for(let i=0;i<cH;i+=12){
-    ctx.fillStyle=`rgba(180,120,50,${0.03+((i/12)%3)*0.015})`;
+    ctx.fillStyle=`rgba(110,140,180,${0.03+((i/12)%3)*0.015})`;
     ctx.fillRect(offX,offY+i,cW,6);
   }
 
@@ -880,9 +880,9 @@ function drawSheet(canvas,sheet,boardW,boardH,SCALE,kerf){
     const ox=offX+o.x*SCALE, oy=offY+o.y*SCALE, ow=o.w*SCALE, oh=o.h*SCALE;
     ctx.save();
     ctx.beginPath(); ctx.rect(ox,oy,ow,oh); ctx.clip();
-    ctx.fillStyle='rgba(232,224,208,0.65)';
+    ctx.fillStyle='rgba(226,232,240,0.7)';
     ctx.fillRect(ox,oy,ow,oh);
-    ctx.strokeStyle='rgba(160,150,125,0.45)';
+    ctx.strokeStyle='rgba(148,163,184,0.55)';
     ctx.lineWidth=1;
     for(let d=-oh; d<ow; d+=9){
       ctx.beginPath();
@@ -892,12 +892,12 @@ function drawSheet(canvas,sheet,boardW,boardH,SCALE,kerf){
     }
     ctx.restore();
     ctx.setLineDash([4,3]);
-    ctx.strokeStyle='rgba(140,130,105,0.8)';
+    ctx.strokeStyle='rgba(120,138,160,0.85)';
     ctx.lineWidth=1;
     ctx.strokeRect(ox,oy,ow,oh);
     ctx.setLineDash([]);
     if(ow>52 && oh>26){
-      ctx.fillStyle='#8a8270';
+      ctx.fillStyle='#7b8a9e';
       ctx.textAlign='center'; ctx.textBaseline='middle';
       const fs=Math.max(9,Math.min(12,Math.min(ow,oh)/5));
       ctx.font=`500 ${fs}px 'DM Mono',monospace`;
@@ -912,7 +912,7 @@ function drawSheet(canvas,sheet,boardW,boardH,SCALE,kerf){
   });
 
   // Borde del tablero
-  ctx.strokeStyle='#b07838';
+  ctx.strokeStyle='#8fa3bd';
   ctx.lineWidth=1.5;
   ctx.strokeRect(offX,offY,cW,cH);
 
@@ -929,7 +929,7 @@ function drawSheet(canvas,sheet,boardW,boardH,SCALE,kerf){
 
     // Marca de kerf en bordes derecho/inferior (si no quedan al ras del tablero)
     if(kerf>0){
-      ctx.fillStyle='rgba(192,57,43,0.30)';
+      ctx.fillStyle='rgba(220,38,38,0.30)';
       const kw=Math.max(1,kerf*SCALE);
       if(p.x+p.w < boardW-EPS) ctx.fillRect(px+pw,py,kw,ph);
       if(p.y+p.h < boardH-EPS) ctx.fillRect(px,py+ph,pw,kw);
@@ -961,7 +961,7 @@ function drawSheet(canvas,sheet,boardW,boardH,SCALE,kerf){
   });
 
   // Cotas del tablero
-  ctx.fillStyle='#7a7468';
+  ctx.fillStyle='#66748c';
   ctx.font='11px DM Mono,monospace';
   ctx.save();
   ctx.translate(offX-12,offY+cH/2);
@@ -985,27 +985,27 @@ async function exportPDF(){
     const cW=lastBoardW*SCALE, cH=lastBoardH*SCALE;
     lastResult.sheets.forEach((sheet,si)=>{
       if(si>0) doc.addPage();
-      doc.setFillColor(250,246,240); doc.rect(0,0,pageW,18,'F');
-      doc.setTextColor(184,134,11); doc.setFontSize(13); doc.setFont('helvetica','bold'); doc.text('CortaPlano',margin,12);
-      doc.setTextColor(122,116,104); doc.setFontSize(8); doc.setFont('helvetica','normal');
+      doc.setFillColor(239,245,255); doc.rect(0,0,pageW,18,'F');
+      doc.setTextColor(37,99,235); doc.setFontSize(13); doc.setFont('helvetica','bold'); doc.text('CortaPlano',margin,12);
+      doc.setTextColor(102,116,140); doc.setFontSize(8); doc.setFont('helvetica','normal');
       doc.text(`Hoja ${si+1} de ${lastResult.sheets.length}  ·  ${fromMM(lastBoardW)}×${fromMM(lastBoardH)} ${unit}`,margin+32,12);
       doc.text(new Date().toLocaleDateString('es-MX'),pageW-margin,12,{align:'right'});
       const ox=margin+8, oy=26;
-      doc.setFillColor(245,230,200); doc.rect(ox,oy,cW,cH,'F');
+      doc.setFillColor(237,242,249); doc.rect(ox,oy,cW,cH,'F');
 
       // Sobrantes
       sheet.offcuts.forEach(o=>{
         const px=ox+o.x*SCALE, py=oy+o.y*SCALE, pw=o.w*SCALE, ph=o.h*SCALE;
-        doc.setFillColor(235,231,221); doc.rect(px,py,pw,ph,'F');
-        doc.setDrawColor(160,150,125); doc.setLineWidth(0.2);
+        doc.setFillColor(226,232,240); doc.rect(px,py,pw,ph,'F');
+        doc.setDrawColor(148,163,184); doc.setLineWidth(0.2);
         doc.setLineDashPattern([1,1],0); doc.rect(px,py,pw,ph,'S'); doc.setLineDashPattern([],0);
         if(pw>18 && ph>8){
-          doc.setTextColor(140,130,105); doc.setFontSize(6); doc.setFont('helvetica','normal');
+          doc.setTextColor(123,138,158); doc.setFontSize(6); doc.setFont('helvetica','normal');
           doc.text(`SOBRANTE ${fromMM(o.w)}×${fromMM(o.h)}`,px+pw/2,py+ph/2,{align:'center',baseline:'middle'});
         }
       });
 
-      doc.setDrawColor(176,120,56); doc.setLineWidth(0.3); doc.rect(ox,oy,cW,cH,'S');
+      doc.setDrawColor(143,163,189); doc.setLineWidth(0.3); doc.rect(ox,oy,cW,cH,'S');
 
       sheet.placed.forEach(p=>{
         const px=ox+p.x*SCALE, py=oy+p.y*SCALE, pw=p.w*SCALE, ph=p.h*SCALE;
@@ -1024,20 +1024,20 @@ async function exportPDF(){
         }
       });
 
-      doc.setTextColor(122,116,104); doc.setFontSize(7); doc.setFont('helvetica','normal');
+      doc.setTextColor(102,116,140); doc.setFontSize(7); doc.setFont('helvetica','normal');
       doc.text(`${fromMM(lastBoardW)} ${unit}`,ox+cW/2,oy+cH+4,{align:'center'});
 
       const sheetUsed=sheet.placed.reduce((s,p)=>s+p.w*p.h,0);
       const eff=(sheetUsed/(lastBoardW*lastBoardH)*100).toFixed(1);
       let ty=oy+cH+11;
-      doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(30,28,24);
+      doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(23,32,46);
       doc.text(`Uso: ${eff}%   ·   Desperdicio: ${(100-eff).toFixed(1)}%   ·   Kerf: ${kerf}mm   ·   Material: ${document.getElementById('material').options[document.getElementById('material').selectedIndex].text}`,margin,ty);
       ty+=7;
 
       // Lista de piezas de la hoja
-      doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(184,134,11);
+      doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(37,99,235);
       doc.text('LISTA DE PIEZAS',margin,ty); ty+=4.5;
-      doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(60,56,48);
+      doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(48,58,76);
       const grouped={};
       sheet.placed.forEach(p=>{
         const k=`${p.label}|${Math.round(p.rotated?p.h:p.w)}x${Math.round(p.rotated?p.w:p.h)}`;
@@ -1052,7 +1052,7 @@ async function exportPDF(){
       }
       if(sheet.offcuts.length && ty<=pageH-12){
         ty+=2;
-        doc.setFont('helvetica','bold'); doc.setTextColor(14,124,106);
+        doc.setFont('helvetica','bold'); doc.setTextColor(2,132,199);
         doc.text(`Sobrantes aprovechables: ${sheet.offcuts.map(o=>`${fromMM(o.w)}×${fromMM(o.h)}`).join(',  ')} ${unit}`,margin,ty);
       }
     });
@@ -1159,7 +1159,7 @@ function clearAll(){
 
 function setStatus(msg,type){
   const bar=document.getElementById('statusBar');
-  bar.style.color=type==='warn'?'#b8860b':type==='error'?'#c0392b':'#7a7468';
+  bar.style.color=type==='warn'?'#d97706':type==='error'?'#dc2626':'#66748c';
   bar.innerHTML=`<span>${msg}</span>`;
 }
 

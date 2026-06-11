@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cortaplano-v2';
+const CACHE_NAME = 'cortaplano-v3';
 
 const ASSETS = [
   './index.html',
